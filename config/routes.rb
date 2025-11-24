@@ -1,37 +1,29 @@
 Rails.application.routes.draw do
+  # Rutas para vistas index personalizadas (opcional)
+  get "asignaciones/index"
+  get "empleados/index"
+  get "informes/index"
+  get "personal/index"
+  get "servicios/index"
+  get "contratos/index"
+  get "detalles_del_contrato/index"
+  get "eventos/index"
+  get "clientes/index"
+  get "inicio/index"
 
-  get "assignments/index"
-  get "employees/index"
-  get "reports/index"
-  get "staff/index"
-  get "services/index"
-  get "contracts/index"
-  get "contract_details/index"
-  get "events/index"
-  get "clients/index"
-  get "home/index"
-  resources :clients
-  resources :events
-  resources :contracts
-  resources :employees
-  resources :contract_details
-  resources :services
+  # Recursos RESTful
+  resources :clientes
+  resources :eventos
+  resources :contratos
+  resources :empleados
+  resources :detalles_del_contrato
+  resources :servicios
+  resources :asignaciones
+  resources :reportes, only: [:index]
 
-  resources :assignments
-  resources :reports, only: [:index]
-
-
-
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Rutas especiales
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
+  # Ruta raíz
   root "home#index"
 end

@@ -1,0 +1,42 @@
+<%= form_with(model: @contracto, local: true, class: "needs-validation") do |form| %>
+  <% if @contract.errors.any? %>
+    <div class="alert alert-danger">
+      <h4>Errores encontrados:</h4>
+      <ul>
+        <% @contracto.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :numero_contrato, "Número de Contrato", class: "form-label" %>
+    <%= form.text_field :numero_contrato, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :evento_id, "Evento asociado", class: "form-label" %>
+    <%= form.collection_select :evento_id, @eventos, :id, :nombre,
+                               { prompt: "Seleccione un evento" },
+                               { class: "form-select" } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :numero_contrato, "Fecha de contrato", class: "form-label" %>
+    <%= form.date_field :numero_contrato, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :monto, "Monto total (Gs)", class: "form-label" %>
+    <%= form.number_field :monto, step: "0.01", class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :estado, "Estado", class: "form-label" %>
+    <%= form.select :estado, ['Activo', 'Cancelado', 'Completado'], {}, class: "form-select" %>
+  </div>
+
+  <%= form.submit @contracto.new_record? ? 'Agregar' : 'Editar', class: "btn btn-success" %>
+  <%= link_to 'Cancelar', contractos_path, class: "btn btn-secondary" %>
+<% end %>

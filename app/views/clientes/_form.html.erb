@@ -1,0 +1,122 @@
+<div class="container mt-5">
+  <div class="card shadow-lg p-5 mx-auto form-card">
+    <h2 class="text-center mb-4 form-title">
+      <%= @cliente.new_record? ? "Agregar Cliente" : "Editar Cliente" %>
+    </h2>
+
+    <%= form_with(model: @cliente, local: true, class: "needs-validation") do |form| %>
+      <% if @cliente.errors.any? %>
+        <div class="alert alert-danger border-0 shadow-sm">
+          <h5><i class="bi bi-exclamation-circle"></i> Errores encontrados:</h5>
+          <ul class="mb-0">
+            <% @cliente.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= form.label :nombre, "Nombre", class: "form-label" %>
+        <%= form.text_field :nombre, class: "form-control dark-input", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :tipo_cliente, "Tipo de Cliente", class: "form-label" %>
+        <%= form.select :tipo_cliente, ['Individual', 'Empresa'], {}, class: "form-select dark-input" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :telefono, "Teléfono", class: "form-label" %>
+        <%= form.text_field :telefono, class: "form-control dark-input", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :correo, "Correo Electrónico", class: "form-label" %>
+        <%= form.email_field :correo, class: "form-control dark-input" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :direccion, "Dirección", class: "form-label" %>
+        <%= form.text_field :direccion, class: "form-control dark-input", required: true %>
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+        <%= form.submit @cliente.new_record? ? 'Agregar Cliente' : 'Guardar Cambios', class: "btn btn-primary btn-submit" %>
+        <%= link_to 'Cancelar', clientes_path, class: "btn btn-secondary btn-cancel" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<style>
+  body {
+    background-color: #0b0b0b;
+  }
+
+  .form-card {
+    max-width: 700px;
+    background-color: #141414;
+    border: 1px solid #1f1f1f;
+    border-radius: 18px;
+    transition: 0.3s;
+  }
+
+  .form-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 114, 255, 0.3);
+  }
+
+  .form-title {
+    color: #0072FF;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .dark-input {
+    background-color: #121212 !important;
+    color: #fff !important;
+    border: 2px solid #2c2c2c !important;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .dark-input:focus {
+    border-color: #0072FF !important;
+    box-shadow: 0 0 8px rgba(0, 114, 255, 0.6) !important;
+  }
+
+  .btn-submit {
+    background-color: #0033A0;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-submit:hover {
+    background-color: #0050D4;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 114, 255, 0.45);
+  }
+
+  .btn-cancel {
+    background-color: #2b2b2b;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-cancel:hover {
+    background-color: #444;
+  }
+
+  .alert-danger {
+    background-color: #2b0000;
+    color: #ff6b6b;
+  }
+</style>

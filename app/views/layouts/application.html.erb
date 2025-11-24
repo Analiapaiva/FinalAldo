@@ -22,119 +22,117 @@
 
 
   <style>
-      :root {
-          --lila-principal: #9b7dd4;
-          --lila-claro: #c8b5e8;
-          --lila-oscuro: #7952b3;
-          --lila-suave: #f3efff;
-      }
+    
+    :root {
+      --azul-francia: #0033A0;
+      --azul-claro: #0a58ca;
+      --gris-oscuro: #121212;
+      --gris-medio: #1f1f1f;
+      --gris-claro: #2c2c2c;
+      --texto-claro: #e0e0e0;
+      --borde: #2f2f2f;
+     }
 
-      body {
-          background: linear-gradient(135deg, #f3efff 0%, #e8dff5 100%);
-          min-height: 100vh;
-      }
+    body {
+      background: linear-gradient(135deg, var(--gris-oscuro), var(--gris-medio));
+      color: var(--texto-claro);
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+    }
 
-      .navbar {
-          background: linear-gradient(90deg, var(--lila-principal), var(--lila-claro)) !important;
-          box-shadow: 0 2px 10px rgba(123, 82, 179, 0.3);
-          border-radius: 10px;
-          margin-bottom: 2rem;
-      }
+    /*  NAVBAR */
+    .navbar {
+      background: linear-gradient(90deg, var(--gris-oscuro), var(--azul-francia)) !important;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 50, 0.4);
+      margin-bottom: 2rem;
+    }
 
-      .navbar-brand, .nav-link {
-          color: white !important;
-          font-weight: 500;
-      }
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
 
-      .index-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 2rem;
-          flex-wrap: wrap;
-          gap: 1rem;
-      }
+    .nav-link:hover {
+      color: var(--azul-claro) !important;
+    }
 
-      .search-form {
-          display: flex;
-          gap: 0.5rem;
-          align-items: center;
-          background: transparent !important;
-          padding: 0 !important;
-          box-shadow: none !important;
-          margin: 0 0 1.5rem 0 !important;
-          max-width: none !important;
-      }
+    /*  Formularios */
+    form:not(.search-form):not(.d-flex) {
+      background: var(--gris-claro);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 50, 0.4);
+      max-width: 800px;
+      margin: 2rem auto;
+    }
 
-      .search-form input[type="text"] {
-          flex: 1;
-          border: 2px solid var(--lila-claro);
-          border-radius: 10px;
-          padding: 0.75rem 1rem;
-          background: white;
-          transition: all 0.3s ease;
-      }
+    .form-control, .form-select {
+      background-color: #1b1b1b;
+      color: var(--texto-claro);
+      border: 2px solid var(--borde);
+      border-radius: 10px;
+      padding: 0.75rem;
+      transition: all 0.3s ease;
+    }
 
-      .search-form input[type="text"]:focus {
-          border-color: var(--lila-principal);
-          box-shadow: 0 0 0 0.2rem rgba(155, 125, 212, 0.25);
-          outline: none;
-      }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--azul-francia);
+      box-shadow: 0 0 5px var(--azul-francia);
+    }
 
+    label {
+      color: var(--texto-claro);
+      font-weight: 500;
+    }
 
-      form:not(.search-form):not(.d-flex) {
-          background: white;
-          padding: 2rem;
-          border-radius: 15px;
-          box-shadow: 0 4px 20px rgba(123, 82, 179, 0.15);
-          margin: 1.5rem auto;
-          max-width: 800px;
-      }
+    /*  Botones */
+    .btn-primary {
+      background-color: var(--azul-francia);
+      border: none;
+    }
 
-      .form-control, .form-select {
-          border: 2px solid var(--lila-claro);
-          border-radius: 10px;
-          padding: 0.75rem;
-          transition: all 0.3s ease;
-      }
+    .btn-primary:hover {
+      background-color: var(--azul-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 100, 0.5);
+    }
 
-      .btn {
-          border-radius: 10px;
-          padding: 0.6rem 1.5rem;
-          font-weight: 500;
-          transition: all 0.3s ease;
-      }
+    .btn-secondary {
+      background-color: var(--gris-claro);
+      border: 1px solid var(--borde);
+      color: var(--texto-claro);
+    }
 
-      .btn-primary {
-          background-color: var(--lila-principal);
-          border-color: var(--lila-principal);
-      }
+    .btn-secondary:hover {
+      background-color: #2a2a2a;
+    }
 
-      .btn-primary:hover {
-          background-color: var(--lila-oscuro);
-          border-color: var(--lila-oscuro);
-          transform: translateY(-2px);
-          box-shadow: 0 4px 8px rgba(123, 82, 179, 0.4);
-      }
+    /*  Tablas */
+    .table {
+      background-color: var(--gris-claro);
+      color: var(--texto-claro);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 50, 0.4);
+    }
 
-      .table {
-          background-color: white;
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 2px 10px rgba(123, 82, 179, 0.1);
-      }
+    .table thead {
+      background-color: var(--azul-francia);
+      color: white;
+    }
+
+    .table tbody tr:hover {
+      background-color: #1c1c1c;
+    }
 
 
-      .table thead th {
-          color: white !important;
-          padding: 1rem;
-          border: none;
-      }
-
-      .table tbody tr:hover {
-          background-color: var(--lila-suave);
-          transition: background-color 0.3s ease;
-      }
+    h1, h2, h3 {
+      color: var(--azul-francia);
+      font-weight: 700;
+      font-family: "Poppins", sans-serif;
+    }
 
   </style>
 
@@ -162,34 +160,28 @@
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav">
           <li class="nav-item">
-            <%= link_to "Clientes", clients_index_path, class: "nav-link" %>
+            <%= link_to "Clientes", clientes_index_path, class: "nav-link" %>
           </li>
           <li class="nav-item">
-            <%= link_to "Eventos", events_index_path, class: "nav-link" %>
+            <%= link_to "Eventos", eventos_index_path, class: "nav-link" %>
           </li>
-          <li class="nav-item"><%= link_to "Contrato", contracts_path, class: "nav-link" %>
-          </li>
-          <li class="nav-item"><%= link_to "Detalles del contrato", contract_details_path, class: "nav-link" %>
+          <li class="nav-item"><%= link_to "Contrato", contratos_path, class: "nav-link" %>
           </li>
           <li class="nav-item">
-            <%= link_to "Servicios", services_index_path, class: "nav-link" %>
+            <%= link_to "Servicios", servicios_index_path, class: "nav-link" %>
           </li>
-          <li class="nav-item"><%= link_to "Gestión de Personal", employees_path, class: "nav-link" %>
+          <li class="nav-item"><%= link_to "Gestión de Personal", empleados_path, class: "nav-link" %>
           </li>
-          <li class="nav-item"><%= link_to "Asignaciones a Eventos", assignments_path, class: "nav-link" %>
+          <li class="nav-item"><%= link_to "Asignaciones a Eventos", asignaciones_path, class: "nav-link" %>
           </li>
-
           <li class="nav-item">
-            <%= link_to "Reportes", reports_index_path, class: "nav-link" %>
+             <%= link_to "Reportes", reportes_path, class: "nav-link" %>
           </li>
 
         </ul>
       </div>
     </div>
   </nav>
-
-
-
   <%= yield %>
 </div>
 

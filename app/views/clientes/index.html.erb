@@ -1,0 +1,168 @@
+<div class="container mt-4">
+  <h2 class="mb-4 fw-bold custom-title-color">Lista de Clientes</h2>
+  <%= link_to '➕ Agregar Cliente', new_cliente_path, class: 'btn btn-primary mb-3 fw-bold custom-btn-primary' %>
+
+  <div class="mb-3 d-flex justify-content-start">
+    <%= form_with url: clientes_path, method: :get, local: true, class: "d-flex" do %>
+      <%= text_field_tag :search, params[:search], class: "form-control me-2 custom-input", placeholder: "Buscar..." %>
+      <%= submit_tag "🔍 Buscar...", class: 'btn btn-primary custom-btn-primary' %>
+    <% end %>
+  </div>
+
+  <% if notice %>
+    <div class="alert alert-success"><%= notice %></div>
+  <% end %>
+
+  <table class="table table-dark table-striped table-hover border border-secondary rounded-3 shadow custom-table">
+    <thead class="bg-primary text-white custom-table-header">
+      <tr>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Teléfono</th>
+        <th>Email</th>
+        <th>Dirección</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @clientes.each do |cliente| %>
+        <tr>
+          <td><%= cliente.nombre %></td>
+          <td><%= cliente.tipo_cliente %></td>
+          <td><%= cliente.telefono %></td>
+          <td><%= cliente.correo %></td>
+          <td><%= cliente.direccion%></td>
+          <td>
+            <%= link_to '✏️ Editar', edit_cliente_path(cliente), 
+                class: 'btn btn-sm fw-bold btn-custom-edit' %>
+            <%= link_to '🗑️ Eliminar', cliente_path(cliente),
+                data: { turbo_method: :delete, turbo_confirm: '¿Seguro que deseas eliminar este cliente?' },
+                class: 'btn btn-sm fw-bold btn-custom-delete' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+ <nav aria-label="...">
+  <ul class="pagination">
+    <li class="page-item disabled">
+      <a class="page-link" href="#" tabindex="-1">Antes</a>
+    </li>
+    <li class="page-item"><a class="page-link" href="#">1</a></li>
+    <li class="page-item active">
+      <a class="page-link" href="#">2 <span class="sr-only">(current)</span></a>
+    </li>
+    <li class="page-item"><a class="page-link" href="#">3</a></li>
+    <li class="page-item">
+      <a class="page-link" href="#">Next</a>
+    </li>
+  </ul>
+</nav>
+</div>
+<style>
+  /* Variables de color */
+@import "bootstrap";
+:root {
+  --blue-francia: #000080; 
+  --dark-accent: #003399; /* Azul medio para hover */
+  --black-bg: #0d1117;
+  --text-light: #ffffff;
+  --delete-color: #A00000; /* Rojo oscuro para Eliminar */
+  --edit-color: #007bff; /* Azul estándar para Editar */
+  --dark-bg: #0d1117; /* Fondo general de la tabla */
+  --link-color: #f8f9fa; /* Color de enlace en fondo oscuro */
+  --active-bg: #0056b3;
+}
+
+/* Estilo de Encabezados, Inputs y Botones Principales */
+.custom-table-header {
+  background-color: var(--blue-francia) !important;
+  color: var(--text-light) !important;
+}
+
+.custom-title-color {
+  color: var(--blue-francia) !important;
+}
+
+.custom-input {
+  background-color: #212529 !important; /* Fondo del input oscuro */
+  border-color: #495057 !important;
+  color: var(--text-light) !important;
+}
+
+.custom-btn-primary {
+  background-color: var(--blue-francia) !important;
+  border-color: var(--blue-francia) !important;
+  color: var(--text-light) !important;
+}
+
+.custom-btn-primary:hover {
+  background-color: var(--dark-accent) !important;
+  border-color: var(--dark-accent) !important;
+}
+
+.btn-custom-edit {
+  background-color: var(--edit-color) !important; 
+  border-color: var(--edit-color) !important;
+  color: var(--text-light) !important;
+}
+
+.btn-custom-edit:hover {
+  background-color: #0056b3 !important;
+  border-color: #0056b3 !important;
+}
+
+.btn-custom-delete {
+  background-color: var(--delete-color) !important; 
+  border-color: var(--delete-color) !important;
+  color: var(--text-light) !important;
+}
+
+.btn-custom-delete:hover {
+  background-color: #8b0000 !important;
+  border-color: #8b0000 !important;
+}
+
+/* --- ESTILOS DE PAGINACIÓN --- */
+
+/* Texto de recuento */
+.custom-pagination small {
+  color: var(--link-color) !important;
+}
+
+/* Base de la Paginación (UL) */
+.pagination {
+  --bs-pagination-bg: var(--dark-bg);
+  --bs-pagination-color: var(--link-color);
+  --bs-pagination-border-color: #383d41;
+}
+
+/* Enlaces de página individuales (A) */
+.page-item .page-link {
+  background-color: var(--dark-bg) !important;
+  color: var(--link-color) !important;
+}
+
+/* Hover/Focus de enlaces */
+.page-item .page-link:hover {
+  background-color: var(--active-bg) !important; 
+  border-color: var(--active-bg) !important;
+  color: white !important;
+}
+
+/* Página Activa (LI.active A) */
+.page-item.active .page-link {
+  background-color: var(--blue-francia) !important; 
+  border-color: var(--blue-francia) !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+/* Enlaces Deshabilitados */
+.page-item.disabled .page-link {
+  background-color: var(--dark-bg) !important;
+  color: #6c757d !important;
+  pointer-events: none;
+}

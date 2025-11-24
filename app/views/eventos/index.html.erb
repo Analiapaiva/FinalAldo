@@ -1,0 +1,63 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Lista de eventos</h2>
+
+  <%= link_to 'Agregar Evento', new_evento_path, class: 'btn btn-primary mb-3' %>
+
+  <div class="mb-3 d-flex justify-content-start">
+    <%= form_with url: eventos_path, method: :get, local: true, class: "d-flex" do %>
+      <%= text_field_tag :search, params[:search], class: "form-control me-2", placeholder: "Buscar..." %>
+      <%= submit_tag "Buscar", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+
+  <% if notice %>
+    <div class="alert alert-success"><%= notice %></div>
+  <% end %>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+      <th>Nombre</th>
+      <th>Cliente</th>
+      <th>Tipo de evento</th>
+      <th>Fecha de inicio</th>
+      <th>Fecha de finalizacion</th>
+      <th>Lugar</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @eventos.each do |evento| %>
+      <tr class="text-capitalize">
+        <td><%= evento.nombre %></td>
+        <td><%= evento.cliente&.nombre %></td>
+        <td><%= evento.tipo_evento %></td>
+        <td><%= evento.fecha_inicio.strftime("%d/%m/%Y") %></td>
+        <td><%= evento.fecha_fin.strftime("%d/%m/%Y") %></td>
+        <td><%= evento.direccion%></td>
+        <td><%= evento.estado%></td>
+        <td>
+          <%= link_to 'Editar', edit_evento_path(evento), class: 'btn btn-sm btn-warning' %>
+          <%= link_to 'Eliminar', evento_path(evento),
+                      data: { turbo_method: :delete, turbo_confirm: '¿Seguro que deseas eliminar este evento?' },
+                      class: 'btn btn-sm btn-danger' %>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+
+  <div class="d-flex justify-content-between align-items-center mt-3">
+    <small class="text-muted">
+      Mostrando <%= @eventos.offset_value + 1 %> -
+      <%= @eventos.offset_value + @eventos.length %>
+      de <%= @eventos.total_count %> eventos<%= @eventos.total_count != 1 ? 's' : '' %>
+      <% if params[:search].present? %>
+        (resultados de búsqueda)
+      <% end %>
+    </small>
+
+    <%= paginate @eventos, params: { search: params[:search] } %>
+  </div>
+</div>
